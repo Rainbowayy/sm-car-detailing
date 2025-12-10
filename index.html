@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauve Mobile Detailing | Professional Car Care</title>
+    <meta name="description" content="Premium mobile car detailing services. We come to you! Interior, exterior, and full detailing packages available.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#EF4444', // Approximated from logo
+                            blue: '#0284c7', // Approximated from pricing card
+                            dark: '#1e293b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for specific visual effects */
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1601362840469-51e4d8d58785?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Pricing Card Header Style */
+        .price-header {
+            background: #0284c7; /* Brand Blue */
+            color: white;
+            text-align: center;
+            padding: 1.5rem 1rem;
+            border-radius: 0.5rem 0.5rem 0 0;
+            position: relative;
+        }
+
+        /* Medal/Ribbon effect for the middle card */
+        .best-value-ribbon::after {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #EF4444;
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        /* Gradient for the Breakdown Section */
+        .breakdown-gradient {
+            background: linear-gradient(180deg, #0284c7 0%, #EF4444 100%);
+        }
+
+        /* Tab Transitions */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: grid;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .tab-btn.active {
+            background-color: white;
+            color: #0284c7;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="flex items-center gap-2">
+                        <!-- Simulated Logo based on image (Car + Text) -->
+                        <div class="relative w-10 h-10 flex items-center justify-center">
+                           <i class="fa-solid fa-car-side text-brand-red text-3xl"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-extrabold text-xl leading-none tracking-tight text-gray-900">SAUVE</span>
+                            <span class="font-heading font-bold text-xs tracking-widest text-brand-blue uppercase">Mobile Detailing</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-600 hover:text-brand-blue font-semibold transition">Home</a>
+                    <a href="#services" class="text-gray-600 hover:text-brand-blue font-semibold transition">Services & Pricing</a>
+                    <a href="#booking" class="text-gray-600 hover:text-brand-blue font-semibold transition">Book Now</a>
+                    <a href="#contact" class="text-gray-600 hover:text-brand-blue font-semibold transition">Contact</a>
+                    <a href="tel:4505608877" class="bg-brand-red text-white px-5 py-2 rounded-full font-bold hover:bg-red-600 transition shadow-lg transform hover:scale-105 flex items-center gap-2">
+                        <i class="fa-solid fa-phone"></i> 450-560-8877
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-blue focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Home</a>
+                <a href="#services" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Services & Pricing</a>
+                <a href="#booking" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Book Now</a>
+                <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-brand-blue hover:bg-gray-50">Contact</a>
+                <a href="tel:4505608877" class="block w-full text-center mt-4 px-5 py-3 rounded-md font-bold text-white bg-brand-red hover:bg-red-600">
+                    <i class="fa-solid fa-phone mr-2"></i> Call Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg h-screen flex items-center justify-center relative">
+        <div class="text-center px-4 max-w-4xl mx-auto text-white">
+            <h1 class="font-heading text-4xl md:text-6xl font-extrabold mb-4 leading-tight">
+                Showroom Shine,<br>
+                <span class="text-brand-blue">Right at Your Doorstep</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 text-gray-200 font-light">
+                Premium mobile auto detailing serving the community. We bring the water, power, and expertise to you.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button onclick="scrollToBooking('general')" class="px-8 py-4 bg-brand-blue rounded-lg font-bold text-lg hover:bg-blue-600 transition shadow-lg text-white">
+                    Book Appointment
+                </button>
+                <a href="tel:4505608877" class="px-8 py-4 bg-transparent border-2 border-white rounded-lg font-bold text-lg hover:bg-white hover:text-brand-dark transition text-white">
+                    Call for Quote
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 animate-bounce">
+            <a href="#services" class="text-white opacity-75 hover:opacity-100">
+                <i class="fa-solid fa-chevron-down text-3xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Services & Pricing Section -->
+    <section id="services" class="py-20 px-4 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-brand-red font-bold tracking-wide uppercase text-sm mb-2">Our Packages</h2>
+                <h3 class="font-heading text-3xl md:text-4xl font-extrabold text-gray-900">Choose the Perfect Detail</h3>
+                <div class="w-20 h-1 bg-brand-blue mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Pricing Grid (Replicating the Image) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto mb-16">
+                
+                <!-- Card 1: Exterior Detail -->
+                <div class="bg-white rounded-lg card-shadow flex flex-col h-full">
+                    <div class="price-header">
+                        <h4 class="font-heading font-bold text-xl uppercase">Exterior Detail</h4>
+                        <p class="text-sm opacity-90">Starts From</p>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center">
+                        <div class="text-5xl font-heading font-bold text-gray-900 mb-8">$75</div>
+                        <ul class="w-full space-y-4 mb-8 text-center text-gray-600 font-medium">
+                            <li class="border-b border-gray-200 pb-2">Rims & Tire</li>
+                            <li class="border-b border-gray-200 pb-2">Bug & Tar Removal</li>
+                            <li class="border-b border-gray-200 pb-2">Detailed Hand Wash</li>
+                            <li class="border-b border-gray-200 pb-2">3-Month Wax Protection</li>
+                        </ul>
+                        <div class="mt-auto w-full">
+                            <button onclick="scrollToBooking('Exterior Detail')" class="block w-full py-3 bg-brand-blue text-white font-bold rounded hover:bg-blue-700 transition text-center uppercase">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Full Detail (Best Value) -->
+                <div class="bg-white rounded-lg card-shadow flex flex-col h-full transform md:-translate-y-4 border-2 border-brand-blue relative best-value-ribbon">
+                    <div class="price-header bg-brand-blue">
+                        <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-yellow-900 rounded-full p-2 shadow-md">
+                            <i class="fa-solid fa-trophy text-2xl"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-xl uppercase mt-4">Full Detail</h4>
+                        <p class="text-sm opacity-90">Starts From</p>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center">
+                        <div class="text-6xl font-heading font-extrabold text-gray-900 mb-8">$150</div>
+                        <ul class="w-full space-y-4 mb-8 text-center text-gray-600 font-medium">
+                            <li class="border-b border-gray-200 pb-2 font-bold text-gray-800">Full Interior Detail</li>
+                            <li class="border-b border-gray-200 pb-2 font-bold text-gray-800">Full Exterior Detail</li>
+                            <li class="border-b border-gray-200 pb-2">Deep Clean</li>
+                            <li class="border-b border-gray-200 pb-2">Professionally Done</li>
+                        </ul>
+                        <div class="mt-auto w-full">
+                            <button onclick="scrollToBooking('Full Detail')" class="block w-full py-4 bg-brand-blue text-white font-bold rounded hover:bg-blue-700 transition text-center uppercase text-lg shadow-lg">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Interior Detail -->
+                <div class="bg-white rounded-lg card-shadow flex flex-col h-full">
+                    <div class="price-header">
+                        <h4 class="font-heading font-bold text-xl uppercase">Interior Detail</h4>
+                        <p class="text-sm opacity-90">Starts From</p>
+                    </div>
+                    <div class="p-8 flex-grow flex flex-col items-center">
+                        <div class="text-5xl font-heading font-bold text-gray-900 mb-8">$98</div>
+                        <ul class="w-full space-y-4 mb-8 text-center text-gray-600 font-medium">
+                            <li class="border-b border-gray-200 pb-2">Vacuum</li>
+                            <li class="border-b border-gray-200 pb-2">Steam Clean</li>
+                            <li class="border-b border-gray-200 pb-2">Door Jambs, Cracks & Crevices</li>
+                            <li class="border-b border-gray-200 pb-2">Detail Trunk</li>
+                        </ul>
+                        <div class="mt-auto w-full">
+                            <button onclick="scrollToBooking('Interior Detail')" class="block w-full py-3 bg-brand-blue text-white font-bold rounded hover:bg-blue-700 transition text-center uppercase">
+                                Book Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+             <!-- Additional Services & Add-ons (Moved Up) -->
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto mb-16">
+                
+                <!-- Maintenance Plan -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col border-t-4 border-brand-blue">
+                    <div class="p-6 bg-gray-50 border-b border-gray-200 text-center">
+                        <h4 class="font-heading font-bold text-2xl text-brand-dark">Maintenance Plan</h4>
+                        <p class="text-brand-blue font-semibold mt-1">Keep it shining all year</p>
+                    </div>
+                    <div class="p-8 text-center flex-grow flex flex-col justify-center">
+                         <div class="text-5xl font-heading font-bold text-gray-900 mb-2">$80</div>
+                         <p class="text-sm text-gray-500 mb-6">Starts From</p>
+                         <ul class="space-y-3 text-gray-700">
+                             <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Bi-Weekly Service</li>
+                             <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Monthly Service</li>
+                             <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Discounts on Add-ons</li>
+                             <li class="font-semibold text-brand-blue mt-4">Perfect for busy schedules!</li>
+                         </ul>
+                    </div>
+                    <div class="p-4 bg-gray-50">
+                        <button onclick="scrollToBooking('Maintenance Plan')" class="block w-full text-center text-brand-blue font-bold hover:underline">Inquire Now</button>
+                    </div>
+                </div>
+
+                <!-- Add Ons List -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden border-t-4 border-brand-red">
+                    <div class="p-6 bg-gray-50 border-b border-gray-200 text-center">
+                        <h4 class="font-heading font-bold text-2xl text-brand-dark">Add Ons</h4>
+                        <p class="text-brand-red font-semibold mt-1">Customize your package</p>
+                    </div>
+                    <div class="p-8">
+                        <ul class="space-y-0 divide-y divide-gray-100">
+                            <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Seat Shampoo</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                            <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Carpet Shampoo</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                            <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Pet Hair Removal</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                            <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Salt Stain Removal</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                            <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Clay Bar Treatment</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                             <li class="py-3 flex justify-between items-center">
+                                <span class="font-medium text-gray-700">Trim Restoration</span>
+                                <i class="fa-solid fa-plus text-gray-300"></i>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Detailed Breakdown (New Section) -->
+            <div class="max-w-6xl mx-auto rounded-2xl overflow-hidden shadow-2xl breakdown-gradient p-2 md:p-4 text-white">
+                
+                <!-- Tabs -->
+                <div class="grid grid-cols-3 gap-2 mb-6">
+                    <button onclick="openTab('interior')" id="tab-interior" class="tab-btn active bg-white/20 hover:bg-white/30 text-white py-3 rounded-lg font-bold text-sm md:text-lg uppercase transition">
+                        Interior Detail
+                    </button>
+                    <button onclick="openTab('exterior')" id="tab-exterior" class="tab-btn bg-white/20 hover:bg-white/30 text-white py-3 rounded-lg font-bold text-sm md:text-lg uppercase transition">
+                        Exterior Detail
+                    </button>
+                    <button onclick="openTab('addons')" id="tab-addons" class="tab-btn bg-white/20 hover:bg-white/30 text-white py-3 rounded-lg font-bold text-sm md:text-lg uppercase transition">
+                        Add Ons
+                    </button>
+                </div>
+
+                <!-- Content: Interior -->
+                <div id="content-interior" class="tab-content active grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-chair text-2xl text-yellow-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Seat Shampoo</h4>
+                            <p class="text-sm text-blue-100">Shampoo seats, removing stains and odors.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-soap text-2xl text-purple-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Steam Clean</h4>
+                            <p class="text-sm text-blue-100">High-heat steam lifts dirt and disinfects surfaces thoroughly.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-wind text-2xl text-red-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Air Compressor</h4>
+                            <p class="text-sm text-blue-100">Blasts dust and debris from hard-to-reach areas.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-hands-bubbles text-2xl text-blue-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Vacuum</h4>
+                            <p class="text-sm text-blue-100">Powerful vacuum removes deep dirt, leaving interiors spotless.</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-hand-sparkles text-2xl text-teal-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Full Wipe Down</h4>
+                            <p class="text-sm text-blue-100">Thoroughly clean all interior surfaces and panels.</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-rug text-2xl text-yellow-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Floor Mats</h4>
+                            <p class="text-sm text-blue-100">Remove dirt and stains from floor mats.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content: Exterior -->
+                <div id="content-exterior" class="tab-content grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+                     <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-bullseye text-2xl text-gray-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Rim and Tire</h4>
+                            <p class="text-sm text-blue-100">Removes brake dust and grime from rims and tires.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-shower text-2xl text-blue-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Pre Wash</h4>
+                            <p class="text-sm text-blue-100">Loosens dirt and grime before hand washing.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-hand-holding-water text-2xl text-green-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Hand Wash</h4>
+                            <p class="text-sm text-blue-100">Gentle, thorough hand wash for spotless vehicle finish.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-certificate text-2xl text-purple-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Tire Shine</h4>
+                            <p class="text-sm text-blue-100">Restores tire blackness with a long-lasting shine.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-wind text-2xl text-yellow-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Dry Vehicle</h4>
+                            <p class="text-sm text-blue-100">Carefully dries vehicle to prevent water spots.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-droplet text-2xl text-cyan-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Hydrophobic Wax</h4>
+                            <p class="text-sm text-blue-100">Adds deep shine and water-repellent protection.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content: Add Ons -->
+                <div id="content-addons" class="tab-content grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-dog text-2xl text-orange-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Pet Hair Removal</h4>
+                            <p class="text-sm text-blue-100">Removes embedded pet hair from all interior surfaces.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-wand-magic-sparkles text-2xl text-yellow-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Trim Restoration</h4>
+                            <p class="text-sm text-blue-100">Restores faded trim to like-new condition.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-soap text-2xl text-pink-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Carpet Shampoo</h4>
+                            <p class="text-sm text-blue-100">Deep cleans carpets, removing stains and odors.</p>
+                        </div>
+                    </div>
+                     <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-eraser text-2xl text-gray-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Clay Bar Treatment</h4>
+                            <p class="text-sm text-blue-100">Removes surface contaminants for smooth, clean paint.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-ban text-2xl text-red-400"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Salt Stain Removal</h4>
+                            <p class="text-sm text-blue-100">Salt stains are ugly, we make your mats look fresh again.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-white/10 p-3 rounded-full flex-shrink-0"><i class="fa-solid fa-chair text-2xl text-purple-300"></i></div>
+                        <div>
+                            <h4 class="font-bold text-lg">Seat Shampoo</h4>
+                            <p class="text-sm text-blue-100">Shampoo seats, removing stains and odors.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action Footer in Card -->
+                <div class="mt-8 flex justify-center gap-6 border-t border-white/20 pt-6">
+                     <button onclick="scrollToBooking('general')" class="flex items-center gap-2 font-bold text-lg hover:text-gray-200 transition">
+                        Services <i class="fa-solid fa-chevron-right"></i>
+                     </button>
+                     <button onclick="scrollToBooking('general')" class="flex items-center gap-2 font-bold text-lg hover:text-gray-200 transition">
+                        Book Now <i class="fa-solid fa-chevron-right"></i>
+                     </button>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-blue/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-blue">
+                        <i class="fa-solid fa-van-shuttle text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">We Come To You</h4>
+                    <p class="text-gray-600">Home or office, we bring our fully equipped mobile unit to your location.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-brand-red/10 rounded-full flex items-center justify-center mx-auto mb-4 text-brand-red">
+                        <i class="fa-solid fa-star text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Professional Quality</h4>
+                    <p class="text-gray-600">We use premium products and techniques to ensure a showroom finish every time.</p>
+                </div>
+                <div class="p-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600">
+                        <i class="fa-solid fa-hand-holding-dollar text-2xl"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-2">Competitive Pricing</h4>
+                    <p class="text-gray-600">Luxury service without the luxury price tag. Transparent quotes, no hidden fees.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="bg-gray-100 py-16 px-4">
+        <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden">
+            <div class="bg-brand-dark p-6 text-center">
+                <h2 class="text-2xl font-bold text-white mb-2">Book Your Appointment</h2>
+                <p class="text-gray-400 text-sm">Fill out the form below and we will contact you to confirm your date.</p>
+            </div>
+            <div class="p-8">
+                <form id="bookingForm" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition" placeholder="(555) 123-4567">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+                        <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition" placeholder="john@example.com">
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Desired Service</label>
+                            <select id="service" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition">
+                                <option value="Exterior Detail">Exterior Detail</option>
+                                <option value="Interior Detail">Interior Detail</option>
+                                <option value="Full Detail">Full Detail (Best Value)</option>
+                                <option value="Maintenance Plan">Maintenance Plan</option>
+                                <option value="Other">Other / Custom</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Date</label>
+                            <input type="date" id="date" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Additional Notes</label>
+                        <textarea id="notes" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-blue focus:border-brand-blue outline-none transition" placeholder="Car make/model, specific stains, etc."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brand-red text-white font-bold py-3 rounded-lg hover:bg-red-600 transition shadow-lg flex justify-center items-center gap-2">
+                        <span>Submit Request</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                    
+                    <div id="form-status" class="hidden text-center p-3 rounded-lg mt-4"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Brand Info -->
+                <div>
+                    <h3 class="text-white font-heading font-bold text-xl mb-4">Sauve Mobile Detailing</h3>
+                    <p class="text-sm leading-relaxed mb-4">
+                        Professional mobile detailing services. We take pride in restoring your vehicle's beauty with convenience and expertise.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/profile.php?id=61557691272734" target="_blank" class="text-gray-400 hover:text-white transition">
+                            <i class="fa-brands fa-facebook text-2xl"></i>
+                        </a>
+                        <a href="https://www.instagram.com/sauvemobiledetailing/" target="_blank" class="text-gray-400 hover:text-white transition">
+                            <i class="fa-brands fa-instagram text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Contact Us</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-phone mt-1 text-brand-blue"></i>
+                            <a href="tel:4505608877" class="hover:text-white">450-560-8877</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-envelope mt-1 text-brand-blue"></i>
+                            <a href="mailto:sauvemobiledetailing@gmail.com" class="hover:text-white break-all">sauvemobiledetailing@gmail.com</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot mt-1 text-brand-blue"></i>
+                            <span>Mobile Service (We come to you!)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Services</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#services" class="hover:text-brand-blue transition">Exterior Detail</a></li>
+                        <li><a href="#services" class="hover:text-brand-blue transition">Interior Detail</a></li>
+                        <li><a href="#services" class="hover:text-brand-blue transition">Full Detail Package</a></li>
+                        <li><a href="#services" class="hover:text-brand-blue transition">Maintenance Plans</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm">
+                <p>&copy; <span id="year"></span> Sauve Mobile Detailing. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Mobile Menu & Dynamic Year -->
+    <script>
+        // Toggle Mobile Menu
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Scroll to booking and set service
+        window.scrollToBooking = function(serviceName) {
+            const bookingSection = document.getElementById('booking');
+            const serviceSelect = document.getElementById('service');
+            
+            if (serviceName && serviceName !== 'general') {
+                // Find matching option or default to Other
+                let found = false;
+                for(let i=0; i<serviceSelect.options.length; i++) {
+                    if(serviceSelect.options[i].value === serviceName) {
+                        serviceSelect.selectedIndex = i;
+                        found = true;
+                        break;
+                    }
+                }
+                if(!found) serviceSelect.value = 'Other';
+            }
+
+            bookingSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Tab Switching Logic
+        window.openTab = function(tabName) {
+            // Hide all tab content
+            const contents = document.getElementsByClassName('tab-content');
+            for(let content of contents) {
+                content.classList.remove('active');
+            }
+            
+            // Remove active class from buttons
+            const buttons = document.getElementsByClassName('tab-btn');
+            for(let btn of buttons) {
+                btn.classList.remove('active');
+                btn.classList.remove('bg-white');
+                btn.classList.remove('text-brand-blue');
+                // Reset to default style
+                btn.classList.add('bg-white/20');
+                btn.classList.add('text-white');
+            }
+
+            // Show active tab
+            document.getElementById('content-' + tabName).classList.add('active');
+            
+            // Set active button style
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.add('active');
+            activeBtn.classList.remove('bg-white/20');
+            activeBtn.classList.remove('text-white');
+        }
+    </script>
+
+    <!-- Firebase Integration -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        // Auth Flow
+        const initAuth = async () => {
+          try {
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(auth);
+            }
+          } catch (error) {
+            console.error("Auth error:", error);
+          }
+        };
+        initAuth();
+
+        // Form Handling
+        const form = document.getElementById('bookingForm');
+        const statusDiv = document.getElementById('form-status');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = form.querySelector('button[type="submit"]');
+            const originalBtnText = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                service: document.getElementById('service').value,
+                date: document.getElementById('date').value,
+                notes: document.getElementById('notes').value,
+                createdAt: serverTimestamp()
+            };
+
+            try {
+                if (!auth.currentUser) await initAuth();
+
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'appointments'), formData);
+                
+                statusDiv.className = "text-center p-3 rounded-lg mt-4 bg-green-100 text-green-700 font-semibold";
+                statusDiv.innerHTML = '<i class="fa-solid fa-check-circle"></i> Request sent successfully! We will call you shortly.';
+                statusDiv.classList.remove('hidden');
+                form.reset();
+                
+            } catch (error) {
+                console.error("Error adding document: ", error);
+                statusDiv.className = "text-center p-3 rounded-lg mt-4 bg-red-100 text-red-700 font-semibold";
+                statusDiv.innerHTML = '<i class="fa-solid fa-exclamation-circle"></i> Something went wrong. Please call us directly.';
+                statusDiv.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnText;
+            }
+        });
+    </script>
+</body>
+</html>
